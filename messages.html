@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留言分享 · 雨轩OnTrail</title>
+  <meta name="description" content="与雨轩OnTrail交流旅行心得与经验">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"></nav>
+
+  <header class="page-header">
+    <p class="page-header-region">Community</p>
+    <h1 class="page-header-title">留言分享</h1>
+    <p class="page-header-subtitle">分享你的旅行故事，交流心得体会</p>
+  </header>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">旅友留言</h2>
+      <div class="message-list" id="message-list"></div>
+
+      <h2 class="block-title" style="margin-top: 48px;">发表留言</h2>
+      <form class="message-form" id="message-form">
+        <div class="form-group">
+          <label for="msg-author">昵称</label>
+          <input type="text" id="msg-author" placeholder="你的名字" required>
+        </div>
+        <div class="form-group">
+          <label for="msg-dest">相关目的地</label>
+          <select id="msg-dest">
+            <option value="">通用留言</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg-content">留言内容</label>
+          <textarea id="msg-content" placeholder="分享你的旅行感受或提问..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">发表留言</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      OnTrail.renderNav('messages.html');
+      let data = await DataManager.load();
+      if (!data) return;
+
+      OnTrail.renderFooter(data);
+
+      const destSelect = document.getElementById('msg-dest');
+      data.destinations.forEach(dest => {
+        const opt = document.createElement('option');
+        opt.value = dest.id;
+        opt.textContent = dest.name;
+        destSelect.appendChild(opt);
+      });
+
+      function renderMessages() {
+        const list = document.getElementById('message-list');
+        if (!data.messages || data.messages.length === 0) {
+          list.innerHTML = '<p style="text-align:center;color:var(--color-text-muted);padding:40px;">暂无留言，来发表第一条吧</p>';
+          return;
+        }
+
+        list.innerHTML = data.messages.map(msg => `
+          <div class="message-card">
+            <div class="message-header">
+              <span class="message-author">${msg.author}</span>
+              <span class="message-date">${OnTrail.formatDate(msg.date)}</span>
+            </div>
+            ${msg.destination ? `<p class="message-dest"># ${OnTrail.getDestName(data, msg.destination)}</p>` : ''}
+            <p class="message-content">${msg.content}</p>
+          </div>
+        `).join('');
+      }
+
+      renderMessages();
+
+      document.getElementById('message-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('msg-author').value.trim();
+        const content = document.getElementById('msg-content').value.trim();
+        const destination = document.getElementById('msg-dest').value;
+
+        if (!author || !content) return;
+
+        const newMsg = {
+          id: 'msg_' + Date.now(),
+          author,
+          date: new Date().toISOString().split('T')[0],
+          content,
+          destination: destination || ''
+        };
+
+        if (!data.messages) data.messages = [];
+        data.messages.unshift(newMsg);
+        DataManager.save(data);
+        renderMessages();
+
+        document.getElementById('msg-author').value = '';
+        document.getElementById('msg-content').value = '';
+        document.getElementById('msg-dest').value = '';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 · 雨轩OnTrail</title>
+  <meta name="description" content="了解雨轩OnTrail，关注公众号获取更多旅行分享">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"></nav>
+
+  <header class="page-header">
+    <p class="page-header-region">About</p>
+    <h1 class="page-header-title">关于雨轩OnTrail</h1>
+    <p class="page-header-subtitle">一个记录旅行故事的私人频道</p>
+  </header>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="block-title">频道介绍</h2>
+          <p id="about-desc"></p>
+          <p id="about-tagline"></p>
+          <p id="about-contact-note"></p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📱</div>
+          <h3 class="contact-account" id="wechat-account"></h3>
+          <p class="contact-desc" id="wechat-desc"></p>
+          <div class="qrcode-placeholder" id="qrcode-area">
+            公众号二维码
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">已分享目的地</h2>
+      <div class="dest-grid" id="dest-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      OnTrail.renderNav('about.html');
+      const data = await DataManager.load();
+      if (!data) return;
+
+      OnTrail.renderFooter(data);
+
+      document.getElementById('about-desc').textContent = data.site.description;
+      document.getElementById('about-tagline').textContent = '「' + data.site.tagline + '」';
+      document.getElementById('about-contact-note').textContent = data.site.contact.note;
+      document.getElementById('wechat-account').textContent = data.site.wechat.account;
+      document.getElementById('wechat-desc').textContent = data.site.wechat.description;
+
+      if (data.site.wechat.qrcode) {
+        document.getElementById('qrcode-area').innerHTML =
+          `<img src="${data.site.wechat.qrcode}" alt="公众号二维码" style="width:100%;height:100%;object-fit:contain;border-radius:var(--radius);">`;
+      }
+
+      document.getElementById('dest-grid').innerHTML = data.destinations.map(dest => `
+        <a href="${dest.id}.html" class="dest-card">
+          <div class="dest-card-img">
+            <img src="${dest.cover}" alt="${dest.name}" loading="lazy">
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-card-region">${dest.region}</p>
+            <h3 class="dest-card-title">${dest.name}</h3>
+            <p class="dest-card-subtitle">${dest.subtitle}</p>
+            <span class="dest-card-link">查看详情</span>
+          </div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

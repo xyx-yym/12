@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>峨眉山 · 雨轩OnTrail</title>
+  <meta name="description" content="峨眉山旅行攻略、实拍图片与旅行干货分享">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"></nav>
+
+  <header class="page-header" id="page-header">
+    <p class="page-header-region" id="dest-region"></p>
+    <h1 class="page-header-title" id="dest-name"></h1>
+    <p class="page-header-subtitle" id="dest-subtitle"></p>
+    <p class="page-header-season" id="dest-season"></p>
+  </header>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">目的地概览</h2>
+      <p class="intro-text" style="text-align: left;" id="dest-summary"></p>
+      <div class="highlight-tags" id="dest-highlights"></div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">游玩攻略</h2>
+      <div class="guide-info" id="guide-info"></div>
+      <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--color-accent-dark);">实用贴士</h3>
+      <ul class="guide-tips" id="guide-tips"></ul>
+      <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--color-accent-dark);">推荐行程</h3>
+      <div class="itinerary" id="guide-itinerary"></div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">实拍图集</h2>
+      <div class="photo-gallery" id="photo-gallery"></div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="block-inner">
+      <h2 class="block-title">旅行干货</h2>
+      <div class="dry-goods-grid" id="dry-goods"></div>
+    </div>
+  </section>
+
+  <footer class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/destination.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DestinationPage.init('emeishan');
+    });
+  </script>
+</body>
+</html>

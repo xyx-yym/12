@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雨轩OnTrail · 个人旅行分享</title>
+  <meta name="description" content="雨轩OnTrail - 用脚步丈量世界，用镜头记录远方">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"></nav>
+
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">Personal Travel Channel</p>
+      <h1 class="hero-title" id="hero-title">雨轩OnTrail</h1>
+      <p class="hero-subtitle" id="hero-subtitle">用脚步丈量世界，用镜头记录远方</p>
+      <div class="hero-cta">
+        <a href="#destinations" class="btn btn-primary">探索目的地</a>
+        <a href="about.html" class="btn btn-outline">关注我</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">About</p>
+        <h2 class="section-title">关于频道</h2>
+      </div>
+      <p class="intro-text" id="site-desc"></p>
+    </div>
+  </section>
+
+  <section class="section" id="destinations" style="background: var(--color-surface);">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">Destinations</p>
+        <h2 class="section-title">旅行足迹</h2>
+        <p class="section-desc">每一处风景，都是一段难忘的故事</p>
+      </div>
+      <div class="dest-grid" id="dest-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      OnTrail.renderNav('index.html');
+      const data = await DataManager.load();
+      if (!data) return;
+
+      OnTrail.renderFooter(data);
+
+      document.getElementById('hero-title').textContent = data.site.name;
+      document.getElementById('hero-subtitle').textContent = data.site.tagline;
+      document.getElementById('site-desc').textContent = data.site.description;
+
+      if (data.destinations.length > 0) {
+        document.getElementById('hero-bg').style.backgroundImage =
+          `url('${data.destinations[0].cover}')`;
+      }
+
+      const grid = document.getElementById('dest-grid');
+      grid.innerHTML = data.destinations.map(dest => `
+        <a href="${dest.id}.html" class="dest-card">
+          <div class="dest-card-img">
+            <img src="${dest.cover}" alt="${dest.name}" loading="lazy">
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-card-region">${dest.region}</p>
+            <h3 class="dest-card-title">${dest.name}</h3>
+            <p class="dest-card-subtitle">${dest.subtitle}</p>
+            <p class="dest-card-summary">${dest.summary}</p>
+            <span class="dest-card-link">查看详情</span>
+          </div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
